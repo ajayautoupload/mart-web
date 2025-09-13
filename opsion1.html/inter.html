@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url(giphy.gif) no-repeat center center/cover;
+        }
+
+        .box {
+            width: 600px;
+            height: 500px;
+            background-color: linear-gradient(135deg, #43A047, #8BC34A);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            justify-items: center;
+            /* display: grid; */
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            /* border: 1px solid rgba(255,255,255,0.3); */
+            /* box-shadow: 0 0 10px black; */
+        }
+
+        .log {
+            align-items: center;
+            justify-items: center;
+            margin-top: 50px;
+        }
+
+        .first input {
+            width: 300px;
+            height: 40px;
+            border-radius: 20px;
+            border: none;
+            padding-left: 20px;
+            font-size: 20px;
+            outline: none;
+        }
+
+        .second input {
+            margin-top: 20px;
+            width: 300px;
+            height: 40px;
+            border-radius: 20px;
+            border: none;
+            padding-left: 20px;
+            font-size: 20px;
+            outline: none;
+        }
+
+        .box .third {
+            display: flex;
+            justify-content: center;
+        }
+
+        .third1 button {
+            margin-top: 20px;
+            width: 140px;
+            height: 40px;
+            border-radius: 20px;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #43A047, #2E7D32);
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px 40px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px #005999; /* Niche ka shadow */
+      transition: all 0.2s ease;
+        }
+ /* Hover effect */
+    .third1 button:hover {
+      background: linear-gradient(145deg, #5cc7ff, #0096e6);
+    }
+
+    /* Pressed effect */
+     .third1-3d:active {
+      box-shadow: 0 2px #005999; /* Shadow kam hoga */
+      transform: translateY(4px); /* Button niche daba hua lagega */
+    }
+
+
+
+        .third2 button {
+            margin-top: 20px;
+            margin-left: 20px;
+            width: 140px;
+            height: 40px;
+            border-radius: 20px;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #43A047, #2E7D32);
+            color: white;
+
+
+        }
+
+        h1 {
+            text-align: center;
+            padding-top: 50px;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 600;
+            font-size: 30px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            color: #FF7043;
+        }
+
+        p {
+            font-size: 16px;
+            color: #151515;
+            margin-top: 10PX;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>Fresh Groceries at Your Fingertips </h1>
+        <P>Fast delivery of fresh fruits, vegetables & daily essentials</P>
+        <P>Healthy, fresh and affordable groceries anytime.”</P>
+        <P>“From farm to home – freshness you can trust.”</P>
+        <div class="log">
+            <div class="first">
+                <input id="username" type="text" placeholder="Username">
+            </div>
+            <div class="second">
+                <input id="password" type="password" placeholder="Password">
+            </div>
+            <div class="third">
+                <div class="third1">
+                    <button onclick="validate()">Login</button>
+                </div>
+                <div class="third2">
+                    <button onclick="goHome()">Guest Use</button>
+                    
+                </div>
+            </div>
+        </div>
+           
+    </div>
+
+    <script>
+        function goHome() {
+      window.location.href = "dont miss use .html"; 
+    }
+        function validate() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if (username === "admin" && password === "admin") {
+                alert("Welcome back! You have successfully signed in.");
+                return true;  // form submit hone dega
+            } else {
+                alert("Oops! Incorrect username or password. Please try again.");
+                return false; // form submit rokega
+            }
+        }
+    </script>
+
+</body>
+
+</html>

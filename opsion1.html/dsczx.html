@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>portfoliyo</title>
+  <link rel="stylesheet" href="index.css">
+
+</head>
+
+<body>
+
+  <script>
+    function hello() {
+      alert("itam is not found")
+    }
+    function wordes() {
+      alert("plese enter velid namber ")
+    }
+    function openWhatsApp() {
+      let phoneNumber = "919785868249"; // Apna number with country code
+      let message = "Hello! Main booking karna chahta hu."; // Optional message
+      let url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank"); // WhatsApp open
+    }
+
+  </script>
+
+
+
+  <div class="fixd">
+    <div class="navbar">
+      <div class="bar">
+        <h1> APNA MART</h1>
+
+        <!-- <div class="class2">
+                <input type="text" placeholder="search itam">
+                <button onclick="hello()">search</button>
+            </div> -->
+        <div class="class1">
+          <input class="input1" type="text" placeholder="search shop/itam ">
+          <button onclick="wordes()">search</button>
+        </div>
+        <div class="contact-buttons">
+          <button class="whatsapp-btn" onclick="openWhatsApp()">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </button>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="menu">
+      <ul>
+        <li><a href="">menu</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="">your oder </a></li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="offer">
+    <div class="hero">
+      <h2>Big Sale - Upto 50% Off!</h2>
+      <p>Get the best deals on daily essentials</p>
+      <button>Shop Now</button>
+    </div>
+  </div>
+  <!-- Categories -->
+  <section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category">Groceries</div>
+      <div class="category">Electronics</div>
+      <div class="category">Clothing</div>
+      <div class="category">Home & Kitchen</div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://your-chosen-image-url.jpg" alt="">
+        <h3>Product 1</h3>
+        <p>₹499</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://picsum.photos/200/150?random=3" alt="">
+        <h3>Product 2</h3>
+        <p>₹799</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://picsum.photos/200/150?random=4" alt="">
+        <h3>Product 3</h3>
+        <p>₹999</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- <footer>
+    <p>&copy; 2024 Apna Mart | All Rights Reserved</p>
+  </footer> -->
+
+</body>
+
+</html>

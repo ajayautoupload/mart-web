@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Mart - Apple</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --brand: rgb(2, 58, 40);
+            --accent: #28a745;
+            --highlight: #e8f5e9;
+            --header-h: 135px
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #a8e063, #f5f7a1);
+            /* background: #f8f8f8; */
+            padding-top: var(--header-h)
+        }
+
+        .fixd {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 999
+        }
+
+        .navbar {
+            width: 100%;
+            height: 85px;
+            background: var(--brand)
+        }
+
+        .navbar i {
+            font-size: 22px;
+            cursor: pointer;
+            transition: color .3s
+        }
+
+        .navbar i:hover {
+            color: #ff9800
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: #34495e;
+            padding: 20px;
+            transition: left .3s;
+            color: #fff;
+            z-index: 1000
+        }
+
+        .sidebar.active {
+            left: 0
+        }
+
+        .bar {
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 1rem
+        }
+
+        .bar h1 {
+            font-style: italic;
+            font-weight: 800;
+            font-size: 32px;
+            color: #fff;
+            margin: 0
+        }
+
+        .search {
+            display: flex;
+            align-items: stretch;
+            gap: 0
+        }
+
+        .search input[type=text] {
+            width: 420px;
+            max-width: 60vw;
+            padding: 10px 12px;
+            border-radius: 6px 0 0 6px;
+            border: none;
+            outline: none
+        }
+
+        .search button {
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            background: rgba(32, 164, 230, .69);
+            border: none;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .whatsapp-btn {
+            border: 2px solid #000;
+            border-radius: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(45deg, red, white);
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .menu {
+            width: 100%;
+            height: 50px;
+            background: rgba(0, 0, 0, .45);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font: 900 small-caps 1rem/1 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+        }
+
+        .menu ul {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none
+        }
+
+        .menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem
+        }
+
+        /* Product Section */
+        .container {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px;
+            background: #fff;
+            margin: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-img {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .product-img img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .product-desc {
+            flex: 2;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 22px;
+            color: #e63946;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2a9d8f;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #21867a;
+        }
+
+        ul {
+            margin-top: 10px;
+            line-height: 1.6;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            /* 5 products ek line me */
+            gap: 20px;
+            margin: 20px auto;
+            /* upar niche aur left-right center */
+            max-width: 1200px;
+            /* container ki width fix ki */
+            padding: 0 10px;
+            /* thoda side padding */
+        }
+
+        .product,
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, .1);
+            transition: .3s
+        }
+
+        .product:hover,
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, .15);
+            background-color: #95ff00a2
+        }
+
+        .product img,
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px
+        }
+
+        .product h3 {
+            margin-bottom: 6px
+        }
+
+        .product p {
+            margin-bottom: 10px;
+            color: green;
+            font-weight: bold
+        }
+
+        .product button,
+        .grid button {
+            padding: 8px 15px;
+            background: #ff6600;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .3s
+        }
+
+        .product button:hover,
+        .grid button:hover {
+            background: #e65c00
+        }
+
+        footer {
+            background: #004d25;
+            color: #fff;
+            text-align: center;
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="fixd" role="banner" aria-label="Site Header">
+        <div class="navbar">
+            <div class="bar">
+                <img src="ChatGPT Image Aug 21, 2025, 12_44_08 PM.png" alt="Apna Mart Logo" width="250" height="100" />
+                <div class="search" role="search">
+                    <input id="searchBox" type="text" placeholder="Search shop/item" aria-label="Search" />
+                    <button type="button">Search</button>
+                </div>
+                <a style="text-decoration-line: none;" class="whatsapp-btn" href="https://wa.me/+919785868249"
+                    target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+
+                <i style="color:#FFD700;" class="fa fa-home"></i>
+                <i style="color:#FFD700;" class="fa fa-bars" onclick="toggleMenu()"></i>
+                <i style="color:#FFD700;" class="fa fa-save"></i>
+                <i style="color:#FFD700;" class="fa fa-rotate-right"></i>
+                <i style="color:#FFD700;" class="fa fa-circle-half-stroke"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <h2>Menu</h2>
+        <p>📦 Products</p>
+        <p>🛒 Cart</p>
+        <p>⚙️ Settings</p>
+        <p>🧑‍💻 Support</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="fixd" style="top: 85px;">
+        <nav class="menu" aria-label="Primary">
+            <ul>
+                <li><a href="#">Menu</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="#">Your Order</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Product Section -->
+    <div class="container">
+        <!-- Ladyfinger Image -->
+        <div class="product-img">
+            <img src="https://m.media-amazon.com/images/I/21oo8Qxl33L._UF1000,1000_QL80_.jpg" alt="Fresh Ladyfinger">
+        </div>
+
+       <div class="product-desc">
+  <h1>Fresh Ladyfinger (Bhindi/Okra) - 500g</h1>
+  <div class="price">₹45 <del>₹60</del> (25% OFF)</div>
+
+  <p><b>Highlights:</b></p>
+  <ul>
+    <li>Fresh, tender & green ladyfingers</li>
+    <li>Rich in fiber, Vitamin C & antioxidants</li>
+    <li>Supports digestion & controls blood sugar</li>
+    <li>Perfect for bhindi fry, curry & stuffed recipes</li>
+  </ul>
+
+  <p><b>Product Details:</b></p>
+  <ul>
+    <li>Weight: 500g (20–25 pieces approx.)</li>
+    <li>Type: Farm Fresh Organic</li>
+    <li>Storage: Store in refrigerator</li>
+    <li>Best before: 3–4 days from delivery</li>
+  </ul>
+
+  <a href="#" class="btn">Add to Cart</a>
+  <a href="#" class="btn" style="background:#ff9800;">Buy Now</a>
+</div>
+
+    </div>
+     <div class="product-grid">
+        <div class="product">
+            <a href="Tomato.html"><img src="https://m.media-amazon.com/images/I/71VzJf4nVbL._UF894,1000_QL80_.jpg"></a>
+            <h3>Tomato</h3>
+            <p>₹40/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Potato.html"><img src="https://btrade-egypt.com/wp-content/uploads/2018/04/slider_001.jpg"></a>
+            <h3>Potato</h3>
+            <p>₹30/kg</p><button>Add to Cart</button>
+        </div>
+
+
+        <div class="product">
+            <a href="Carrot.html"><img
+                    src="https://eurofoods.in/images/products/Dehydrated-Vegetables-Dehydrated-Carrot.jpg"
+                    alt="Carrots" /></a>
+            <h3>Carrot</h3>
+            <p>₹50/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Broccoli.html"><img
+                    src="https://dragonflyproducts.co.uk/cdn/shop/articles/Can_Dogs_Eat_Broccoli.jpg?v=1740596727&width=1100"
+                    alt="Broccoli" /></a>
+            <h3>Broccoli</h3>
+            <p>₹90/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Palak.html"><img
+                    src="https://tiimg.tistatic.com/fp/1/007/126/healthy-natural-fresh-green-spinach-leaves-385.jpg"
+                    alt="Spinach" /></a>
+            <h3>Spinach</h3>
+            <p>₹40/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Gobhi.html"><img
+                    src="https://tiimg.tistatic.com/fp/1/007/685/high-in-vitamin-c-rich-in-nutrients-heart-healthy-leafy-green-cabbage--172.jpg"
+                    alt="Cabbage" /></a>
+            <h3>Cabbage</h3>
+            <p>₹30/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Baingan.html"><img src="https://www.urbangroc.com/wp-content/uploads/2021/04/brinjal-01.jpg"
+                    alt="Brinjal / Eggplant (बैंगन)" /></a>
+            <h3>Brinjal / Eggplant (बैंगन)</h3>
+            <p>₹30/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Matar.html"><img
+                    src="https://5.imimg.com/data5/ANDROID/Default/2025/7/527038151/GJ/UK/FN/100471839/product-jpeg-1000x1000.jpg"
+                    alt="Tomato" /></a>
+            <h3>Green Peas (मटर)</h3>
+            <p>₹25/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Karela.html"><img src="https://m.media-amazon.com/images/I/51JJ5nEjAEL.jpg"
+                    alt="Bitter Gourd (करेला)" /></a>
+            <h3>Bitter Gourd (करेला)</h3>
+            <p>₹20/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Lauki.html"><img src="https://m.media-amazon.com/images/I/31a6R+Dt6vL._UF1000,1000_QL80_.jpg"
+                    alt="Carrot" /></a>
+            <h3>Bottle Gourd (लौकी)</h3>
+            <p>₹40/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Ladyfinger.html"><img src="https://m.media-amazon.com/images/I/21oo8Qxl33L._UF1000,1000_QL80_.jpg"
+                    alt="Onion" /></a>
+            <h3>Ladyfinger / Okra (भिंडी)</h3>
+            <p>₹28/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Capsicum.html"><img
+                    src="https://rukminim2.flixcart.com/image/808/970/xif0q/plant-seed/n/z/h/280-purple-capsicum-shimla-mirch-seeds-s9274-aywal-original-imagsedtprbvrz8k.jpeg?q=90&crop=false"
+                    alt="Broccoli" /></a>
+            <h3>Capsicum / Bell Pepper (शिमला मिर्च)</h3>
+            <p>₹60/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Mooli.html"><img src="https://www.urbangroc.com/wp-content/uploads/2021/04/Radish-1-03.jpg"
+                    alt="Capsicum" /></a>
+            <h3>Radish (मूली)</h3>
+            <p>₹45/kg</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Pumpkin.html"><img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTap_LdjyHkI8ly8ystE-gFLEkpi5gkFnuuhQ&s"
+                    alt="Corn" /></a>
+            <h3>Pumpkin (कद्दू)</h3>
+            <p>₹35/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Cucumber.html"><img
+                    src="https://images.news18.com/ibnkhabar/uploads/2025/06/cucumber-2025-06-f8871c381aa4a625ac18c07975c319f7.jpg?impolicy=website&width=640&height=480"
+                    alt="Cauliflower" /></a>
+            <h3>Cucumber (खीरा)</h3>
+            <p>₹32/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Dhaniya.html"><img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-sLSP1noRm5X2kFmQsB_kQrjWJF-vNuk1Fg&s"
+                    alt="Spinach" /></a>
+            <h3>Coriander Leaves (धनिया पत्ता)</h3>
+            <p>₹22/bunch</p><button>Add to Cart</button>
+        </div>
+        <div class="product">
+            <a href="Pudina.html"><img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp_FMSJzOT9F-1nC9-kcScUTfOBEER9z5J3w&s"
+                    alt="Tomato" /></a>
+            <h3>Mint Leaves (पुदीना)</h3>
+            <p>₹25/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Shalgam.html"><img
+                    src="https://anandigreens.com/cdn/shop/files/1_99c58555-8f4a-4100-bd09-f0485222d777_700x700.jpg?v=1755243607"
+                    alt="Potato" /></a>
+            <h3>Turnip (शलगम)</h3>
+            <p>₹20/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Chukandar.html"><img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOGCOm-COZLRuzaaKF9uJNtRXBDRt3rNwLgw&s"
+                    alt="Carrot" /></a>
+            <h3>Beetroot (चुकंदर)</h3>
+            <p>₹40/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Shakarkand.html"><img
+                    src="https://www.livehindustan.com/lh-img/uploadimage/library/2022/12/16/16_9/16_9_6/sweet_potato_1671193189.jpg"
+                    alt="Onion" /></a>
+            <h3>Sweet Potato (शकरकंद)</h3>
+            <p>₹28/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Beans.html"><img
+                    src="https://dvsfresh.com/wp-content/uploads/2025/01/French-Beans-%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%88%E0%A4%82%E0%A4%9A-%E0%A4%AC%E0%A5%80%E0%A4%A8%E0%A5%8D%E0%A4%B8.jpg"
+                    alt="Cabbage" /></a>
+            <h3>Green Beans (फ्रेंच बीन्स)</h3>
+            <p>₹30/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Gavar.html"><img
+                    src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/467bffabd4fda9f03e53653736cb63c9"
+                    alt="Capsicum" /></a>
+            <h3>Cluster Beans (गवार फली)</h3>
+            <p>₹45/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Ridge.html"><img
+                    src="https://www.jiomart.com/images/product/original/590000178/turai-ridge-gourd-500-g-product-images-o590000178-p590000178-1-202410011802.jpg?im=Resize=(420,420)"
+                    alt="Corn" /></a>
+            <h3>Ridge Gourd (तोरई/तोरई)</h3>
+            <p>₹35/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Chichinda.html"><img
+                    src="https://www.1mg.com/hi/patanjali/wp-content/uploads/2019/02/chichinda-or-snake-gourd-benefits.png"
+                    alt="Cauliflower" /></a>
+            <h3>Snake Gourd (चिचिंडा/चिचिंडा तोरी)</h3>
+            <p>₹32/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Sahjan.html"><img src="https://m.media-amazon.com/images/I/414MoVOgYrL._UF1000,1000_QL80_.jpg"
+                    alt="Spinach" /></a>
+            <h3>Drumstick (सहजन/मोरिंगा)</h3>
+            <p>₹22/bunch</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Methi.html"><img
+                    src="https://staticimg.amarujala.com/assets/images/2018/04/12/fenugreek-seeds_1523514175.jpeg?w=1200"
+                    alt="Beetroot" /></a>
+            <h3>Fenugreek Leaves (मेथी पत्ता)</h3>
+            <p>₹50/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Sarson.html"><img
+                    src="https://cdn.grofers.com/da/cms-assets/cms/product/4e0872db-500d-4b12-b4a7-bab6834f803e.jpg"
+                    alt="Brinjal" /></a>
+            <h3>Mustard Leaves (सरसों का साग)</h3>
+            <p>₹38/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Spring.html"><img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPnhDILSbM4X3vxqucebpOYT_-FzKpo8Q14A&s"
+                    alt="Green Beans" /></a>
+            <h3>Spring Onion (हरा प्याज़)</h3>
+            <p>₹55/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Petha.html"><img
+                    src="https://andamangreengrocers.com/wp-content/uploads/2021/12/product-jpeg-500x500-1.jpg"
+                    alt="Radish" /></a>
+            <h3>Ash Gourd (पेठा)</h3>
+            <p>₹25/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Apple Gourd.html"><img src="https://terito.in/product_img/1730766011_tinda.jpg"
+                    alt="Pumpkin" /></a>
+            <h3>Tinda / Apple Gourd (टिंडा)</h3>
+            <p>₹45/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Jimikand.html"><img src="https://m.media-amazon.com/images/I/51xmKR1X0ZL.jpg"
+                    alt="Bitter Gourd" /></a>
+            <h3>Elephant Foot Yam (जिमीकंद/सुरन)</h3>
+            <p>₹40/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Colocasia.html"><img
+                    src="https://www.shutterstock.com/image-photo/arvi-patra-elephant-leaves-colocassia-600nw-2454063511.jpg"
+                    alt="Okra" /></a>
+            <h3>Colocasia Leaves (अरबी के पत्ते)</h3>
+            <p>₹35/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Arbi.html"><img
+                    src="https://bhoomifresh.com/image/cache/catalog/fruits_vegetables/arvi-1320x1320.jpg"
+                    alt="Bottle Gourd" /></a>
+            <h3>Colocasia (अरबी )</h3>
+            <p>₹30/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Parwal.html"><img src="https://fruitboxco.com/cdn/shop/products/Parwal_800x.jpg?v=1592408129"
+                    alt="Drumstick" /></a>
+            <h3>Pointed Gourd (परवल)</h3>
+            <p>₹60/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Sem.html"><img src="https://img.cdnx.in/418379/SKU-0077_0-1735997174471.jpg?width=600&format=webp"
+                    alt="Green Peas" /></a>
+            <h3>Broad Beans (सेम की फली)</h3>
+            <p>₹70/kg</p><button>Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <a href="Lotus.html"><img src="https://i.timesnowhindi.com/stories/Lotus_cucumber.jpg"
+                    alt="Spring Onion" /></a>
+            <h3>Lotus Stem (कमल ककड़ी)</h3>
+            <p>₹28/bunch</p><button>Add to Cart</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Apna Mart. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
